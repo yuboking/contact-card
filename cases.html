@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082539">
+<title>精彩案例 · 青岛市广播电视台全媒体技术中心</title>
+<link rel="icon" href="haiyan-2026.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#0a2a3c;font:16px/1.6 system-ui,'PingFang SC','Microsoft YaHei',sans-serif}a{color:inherit;text-decoration:none}button{cursor:pointer;color:inherit;border:none;padding:0;background:none;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #ec985c;outline-offset:3px}h1,h2,p{margin:0}.wrap{width:min(1100px,90%);margin:auto}header{color:white;background:radial-gradient(ellipse at 96% 120%,#117879,transparent 58%),#082539}nav,.brand,.between,.filters,footer,.consult{display:flex;align-items:center;gap:12px}nav,.between,footer{justify-content:space-between}nav{height:80px;border-bottom:1px solid #ffffff33;font-size:15px}.brand{font-size:20px;font-weight:650;letter-spacing:.05em}.brand img{width:44px}.title{padding:44px 0 50px}.title p{font-size:14px;letter-spacing:.14em;color:#90e8dc}h1{font-size:clamp(34px,5vw,52px);letter-spacing:.05em}.tel{font-size:22px;font-weight:600}.filters{margin:28px 0;flex-wrap:wrap}.filters button{padding:8px 20px;background:#e0ebed;border-radius:24px;font-size:15px}.filters button[aria-pressed=true],.consult{background:#086965;color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.tile{display:block;width:100%;height:100%;text-align:left;border-radius:16px;overflow:hidden;background:white;box-shadow:0 6px 22px #08253909}.cover{position:relative;overflow:hidden}.cover img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;transition:transform .4s}.tile:hover img{transform:scale(1.04)}.cover span{position:absolute;right:12px;bottom:12px;background:#052235d9;color:white;padding:2px 10px;font-size:13px;border-radius:20px}.info{padding:20px}.info small{color:#08736f}.info h2{font-size:21px;margin:3px 0 8px}.info p,.summary{font-size:14px;color:#506779}.info p{min-height:3.2em}footer{padding:32px 0 42px;font-size:15px}.consult{border-radius:10px;justify-content:center;font-size:15px;font-weight:600;padding:11px 20px}dialog{width:min(94%,940px);padding:0;border:0;border-radius:16px;color:inherit;max-height:94dvh;overscroll-behavior:contain}dialog::backdrop{background:#021624e6}body:has(dialog[open]){overflow:hidden}.bar,.details{padding:14px 22px}.bar h2{font-size:20px}.close{width:40px;height:40px;font-size:27px;line-height:1;border-radius:50%;background:#edf3f4}.photo{position:relative;background:#031725;touch-action:pan-y pinch-zoom}.photo img{display:block;width:100%;height:clamp(210px,55vh,570px);object-fit:contain}.arrow{position:absolute;top:50%;transform:translateY(-50%);color:white;background:#052235bc;width:42px;height:48px;border-radius:10px;font-size:30px;line-height:1}#prev{left:10px}#next{right:10px}.caption{font-weight:650}#counter{color:#506779;font-size:14px;white-space:nowrap}.summary{margin:6px 0 16px}.details{padding-bottom:22px}.details .tel{font-size:17px}
+@media(max-width:930px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:16px}nav{height:64px;font-size:14px}.brand{font-size:15px;letter-spacing:0;gap:7px}.brand img{width:32px}.title{align-items:start;flex-direction:column;gap:5px;padding:24px 0}.title p{font-size:12px}.tel{font-size:17px}.filters{gap:8px;margin:20px 0}.filters button{font-size:14px;padding:7px 14px}.info{padding:16px 18px}.info p{min-height:0}.photo img{height:clamp(175px,56vw,340px)}.bar,.details{padding:12px 14px}.bar h2{font-size:17px}.arrow{width:34px;height:42px}.details .tel{font-size:15px}.consult{font-size:14px;padding:10px 12px}.caption{font-size:15px}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}}
+.tile[hidden]{display:none}
+</style></head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="./"><img src="haiyan-2026.png" alt="">青岛市广播电视台</a><a href="./">返回首页 ↗</a></nav>
+<div class="title between"><div><p>全媒体技术中心</p><h1>精彩案例</h1></div><a class="tel" href="tel:053285701836">0532-85701836</a></div></div></header>
+<main class="wrap"><div class="filters" role="group" aria-label="筛选案例"><button aria-pressed="true">全部</button><button aria-pressed="false">制作现场</button><button aria-pressed="false">城市影像</button></div><div class="grid"></div><noscript>请开启 JavaScript 查看案例，或致电 0532-85701836。</noscript></main>
+<footer class="wrap"><a href="./#contact">← 返回联系方式</a><a class="consult" href="./#message">在线留言</a></footer>
+<dialog aria-labelledby="heading"><div class="bar between"><h2 id="heading"></h2><button class="close" aria-label="关闭相册" autofocus>×</button></div>
+<div class="photo"><img id="full" alt=""><button class="arrow" id="prev" aria-label="上一张">‹</button><button class="arrow" id="next" aria-label="下一张">›</button></div>
+<div class="details"><div class="between" aria-live="polite"><p class="caption"></p><span id="counter"></span></div><p class="summary"></p><div class="between"><a class="tel" href="tel:053285701836">0532-85701836</a><a class="consult" id="ask" href="./#message">咨询同类业务</a></div></div></dialog>
+<script>
+const albums=[
+ ['sports','制作现场','赛事转播','从杭州亚运会摄像机位到转播控制台，看看镜头前后的团队如何协作。',['杭州亚运会赛事摄像现场','赛场摄像机位','赛事转播控制台','QMG 团队赛事制作现场']],
+ ['studio','制作现场','虚拟演播与节目制作','《邮轮来了》的虚拟邮轮与《健康青岛》的演播空间，呈现两种不同的节目场景。',['《邮轮来了》XR 与 AR 虚拟场景','《健康青岛》XR 虚拟演播室','演播室导播工作现场']],
+ ['mobile','制作现场','走进青岛广电转播车','从场馆外的转播车到车内的监看屏，了解现场画面如何汇集到制作台。',['夜幕下的青岛广电转播车','青岛广电转播车外景','转播制作监看现场']],
+ ['knit','城市影像','《起风了》','给双子楼围上围巾，为回澜阁织一片飞檐。用毛线的质感重新描绘青岛地标。',['双子楼 · 围巾与绒帽','青岛电视塔','栈桥回澜阁 · 针织飞檐','五月的风 · 彩线编织']],
+ ['stars','城市影像','《“星空”下的青岛》','从花石楼到老街转角，蓝色夜幕和金色灯火串起一条海边夜游路线。',['花石楼 · 海上金月','天主教堂 · 双塔星旋','基督教堂 · 钟楼夜色','老街 · 蓝调与花瀑','街角 · 星光树影']],
+ ['balloon','城市影像','《“气球”幻想曲》','在情人坝的海天之间，灯塔变换形态，彩色气球从堤岸升起。',['情人坝 · 气球满天','情人坝 · 灯塔变形']]
+];
+const $=s=>document.querySelector(s), viewer=$('dialog');let selected,index;
+for(const album of albums){
+ const [key,group,title,desc,photos]=album;
+ const card=document.createElement('button');card.className='tile';card.dataset.group=group;card.setAttribute('aria-haspopup','dialog');
+ card.innerHTML=`<div class="cover"><img loading="lazy" src="cases/${key}.webp" alt=""><span>${photos.length} 张</span></div><div class="info"><small>${group}</small><h2>${title}</h2><p>${desc}</p></div>`;
+ card.onclick=()=>{selected=album;$('#heading').textContent=title;$('.summary').textContent=desc;$('#ask').href='./?case='+encodeURIComponent(title)+'#message';show(0);viewer.showModal();viewer.scrollTop=0};$('.grid').append(card);
+}
+function show(n){const photos=selected[4];index=(n+photos.length)%photos.length;$('#full').src=`cases/${selected[0]}-${index}.webp`;$('#full').alt=$('.caption').textContent=photos[index];$('#counter').textContent=`${index+1} / ${photos.length}`}
+const filters=document.querySelectorAll('.filters button');
+filters.forEach(b=>b.onclick=()=>{filters.forEach(f=>f.setAttribute('aria-pressed',String(b===f)));document.querySelectorAll('.tile').forEach(c=>c.hidden=b!==filters[0]&&c.dataset.group!==b.textContent)});
+$('.close').onclick=()=>viewer.close();$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+viewer.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)};
+let start;$('.photo').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+$('.photo').ontouchend=e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1))};
+</script></body></html>

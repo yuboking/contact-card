@@ -19,6 +19,8 @@
 .field input,.field textarea{display:block;width:100%;line-height:1.5;font-family:inherit;font-size:16px;font-weight:400;color:inherit;border:1px solid #ccdce0;background:#f8fafb;padding:11px 13px;border-radius:10px;margin-top:6px}
 .field input:focus,.field textarea:focus{outline:2px solid #086965;outline-offset:1px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.consent{font-size:14px;color:#415f69;display:flex;align-items:flex-start;gap:8px}.consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#086965}.btn:disabled{opacity:.65;cursor:wait}#result:not(:empty){padding:14px;margin-top:16px;border-radius:10px;background:#e8f4f3;color:#075851}#result.error:not(:empty){background:#fff1e5;color:#853907}.guest a{color:#086965;text-decoration:underline}.guest .notice{margin-top:16px}
 @media(max-width:720px){.guest{grid-template-columns:1fr}.pair{display:block}}
+@media(max-width:420px){nav{gap:12px}nav a[href="#contact"]{display:none}nav a:first-child{display:inline}.brand{font-size:15px;letter-spacing:0}.brand img{width:30px}}
+@media(max-width:340px){nav{gap:8px;font-size:13px}.brand{gap:5px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -41,7 +43,7 @@
 <g class="scene"><path fill="#07344c" d="M0 0h900v540H0z"/><g stroke="#59e5db" fill="none" opacity=".5"><circle cx="635" cy="196" r="56"/><circle cx="635" cy="196" r="96"/><circle cx="635" cy="196" r="145"/><circle cx="635" cy="196" r="215"/><circle cx="635" cy="196" r="305"/></g><use href="#city"/><path d="M577 394l58-198 58 198m-91-80h66l-83 66h100l-78-66 49-42h-42l43 42" stroke="#91e7de" stroke-width="5" fill="none"/><circle cx="635" cy="196" r="11" fill="#ff9567"/><use href="#sea"/><path d="M0 344h310l16-21 15 40 14-79 19 122 25-168 22 135 18-62 10 33h90m166 0h39l10-29 17 59 18-111 20 120 20-72 15 33h56" stroke="#6ff2d4" stroke-width="3" fill="none"/></g>
 </svg>
 <div class="wrap foreground">
-<header><div class="brand"><img src="haiyan-2026.png" alt="" width="192" height="187">青岛市广播电视台</div><nav><a href="#contact">联系</a><a href="#message">留言</a></nav></header>
+<header><div class="brand"><img src="haiyan-2026.png" alt="" width="192" height="187">青岛市广播电视台</div><nav><a href="cases.html">精彩案例</a><a href="#contact">联系</a><a href="#message">留言</a></nav></header>
 <div class="intro"><div class="tag">QINGDAO · 青岛</div><h1>全媒体技术中心</h1><p class="lead">业务咨询与技术交流</p>
 <div class="controls" role="group" aria-label="主题插画轮播"><div class="pager"><button aria-label="山海青岛" aria-pressed="true"></button><button aria-label="演播现场" aria-pressed="false"></button><button aria-label="信号传输" aria-pressed="false"></button></div><span class="caption">山海青岛</span><button class="pause" aria-label="暂停轮播">Ⅱ</button></div></div>
 </div></div>
@@ -71,6 +73,8 @@ function schedule(){clearInterval(timer);if(playing&&!document.hidden)timer=setI
 dots.forEach((d,i)=>d.onclick=()=>{show(i);schedule()});$('.pause').onclick=()=>{playing=!playing;schedule()};document.addEventListener('visibilitychange',schedule);schedule();
 let clearToast;function say(msg){$('#toast').textContent=msg;clearTimeout(clearToast);clearToast=setTimeout(()=>$('#toast').textContent='',3000)}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('.tel').textContent);say('电话号码已复制')}catch{const r=document.createRange();r.selectNodeContents($('.tel'));const s=getSelection();s.removeAllRanges();s.addRange(r);say('请选择复制，或长按号码复制')}};
+const topic=new URLSearchParams(location.search).get('case');
+if(topic&&topic.length<=28&&!$('#text').value){$('#text').value='想咨询「'+topic+'」相关业务：';$('#count').textContent=$('#text').value.length+' / 500'}
 const form=$('#compose'), phone=$('#phone'), message=$('#text'), result=$('#result'), send=form.querySelector('button');
 form.oninput=()=>{result.textContent='';$('#count').textContent=message.value.length+' / 500';phone.setCustomValidity('');message.setCustomValidity('')};
 form.onsubmit=async e=>{
