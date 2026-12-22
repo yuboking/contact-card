@@ -22,7 +22,7 @@
 <div class="overlay"><div><h2>点亮青岛</h2><p>融无限 · 向深蓝</p></div><div class="meter"><span id="score" role="status">✦ 0 / 3</span><button id="motion" aria-label="暂停游戏">Ⅱ</button></div></div>
 <div id="guide">点击 3 颗发光的星，点亮 QMG</div></div>
 <div class="tools"><button id="again">↻ 重玩</button><button id="save">保存作品 ↓</button></div></section>
-<a href="cases.html" class="card showcase"><div class="row"><h2>精彩案例</h2><b>查看全部 6 组 ↗</b></div><div class="tiles"><figure><img src="cases/sports.webp" alt=""><figcaption>赛事转播</figcaption></figure><figure><img src="cases/studio.webp" alt=""><figcaption>虚拟演播</figcaption></figure><figure><img src="cases/stars.webp" alt=""><figcaption>城市影像</figcaption></figure></div></a>
+<section class="card showcase"><a class="row" href="cases.html"><h2>精彩案例</h2><b id="album-count">查看全部 ↗</b></a><div class="tiles"></div></section>
 <section class="card guest" id="message"><div><h2>在线留言</h2><p class="desc">想咨询技术服务或洽谈合作？请留下联系电话和需求，方便我们回复您。</p><p class="notice">无需登录，留言不会在本站公开。请勿提交敏感信息或内部资料。</p></div>
 <form id="compose" method="post" action="https://api.web3forms.com/submit">
 <input type="hidden" name="access_key" value="555c1d60-8ec9-45db-8c4a-ee43a2b9167c"><input type="hidden" name="subject" value="全媒体技术中心｜网站业务留言"><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
@@ -37,4 +37,18 @@
 <dialog><img id="poster" alt="点亮青岛 · 作品预览"><p>长按图片保存，或点击下载。</p><div class="actions"><button class="btn alt" id="close">继续玩</button><a class="btn" id="download" download="点亮青岛.png">下载图片</a></div></dialog>
 <div id="toast" role="status"></div>
 <script src="contact.js"></script><script src="studio.js?v=tongpin"></script>
+<script src="portfolio/albums.js"></script>
+<script>
+if(window.qmgAlbums?.length){
+ const list=window.qmgAlbums;
+ document.getElementById('album-count').textContent=`查看全部 ${list.length} 组 ↗`;
+ for(const a of [...list].sort((a,b)=>a.rank-b.rank).slice(0,3)){
+  const link=document.createElement('a');link.href='cases.html?album='+a.key;
+  link.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>';
+  link.querySelector('img').src=`portfolio/${a.key}/cover.webp`;
+  link.querySelector('figcaption').textContent=a.home||a.title;
+  document.querySelector('.tiles').append(link);
+ }
+}
+</script>
 </body></html>

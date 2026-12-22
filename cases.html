@@ -14,30 +14,32 @@
 .tile[hidden]{display:none}
 </style></head>
 <body>
-<header><div class="wrap"><nav><a class="brand" href="./"><img src="haiyan-2026.png" alt="">青岛市广播电视台</a><a href="./">返回首页 ↗</a></nav>
+<header><div class="wrap"><nav><a class="brand" href="index.html"><img src="haiyan-2026.png" alt="">青岛市广播电视台</a><a href="index.html">返回首页 ↗</a></nav>
 <div class="title between"><div><p>全媒体技术中心</p><h1>精彩案例</h1></div><a class="tel" href="tel:053285701836">0532-85701836</a></div></div></header>
-<main class="wrap"><div class="filters" role="group" aria-label="筛选案例"><button aria-pressed="true">全部</button><button aria-pressed="false">制作现场</button><button aria-pressed="false">城市影像</button></div><div class="grid"></div><noscript>请开启 JavaScript 查看案例，或致电 0532-85701836。</noscript></main>
-<footer class="wrap"><a href="./#contact">← 返回联系方式</a><a class="consult" href="./#message">在线留言</a></footer>
+<main class="wrap"><div class="filters" role="group" aria-label="筛选案例"><button aria-pressed="true">全部</button></div><div class="grid"></div><noscript>请开启 JavaScript 查看案例，或致电 0532-85701836。</noscript></main>
+<footer class="wrap"><a href="index.html#contact">← 返回联系方式</a><a class="consult" href="index.html#message">在线留言</a></footer>
 <dialog aria-labelledby="heading"><div class="bar between"><h2 id="heading"></h2><button class="close" aria-label="关闭相册" autofocus>×</button></div>
 <div class="photo"><img id="full" alt=""><button class="arrow" id="prev" aria-label="上一张">‹</button><button class="arrow" id="next" aria-label="下一张">›</button></div>
 <div class="details"><div class="between" aria-live="polite"><p class="caption"></p><span id="counter"></span></div><p class="summary"></p><div class="between"><a class="tel" href="tel:053285701836">0532-85701836</a><a class="consult" id="ask" href="./#message">咨询同类业务</a></div></div></dialog>
+<script src="portfolio/albums.js"></script>
 <script>
-const albums=[
- ['sports','制作现场','赛事转播','从杭州亚运会摄像机位到转播控制台，看看镜头前后的团队如何协作。',['杭州亚运会赛事摄像现场','赛场摄像机位','赛事转播控制台','QMG 团队赛事制作现场']],
- ['studio','制作现场','虚拟演播与节目制作','《邮轮来了》的虚拟邮轮与《健康青岛》的演播空间，呈现两种不同的节目场景。',['《邮轮来了》XR 与 AR 虚拟场景','《健康青岛》XR 虚拟演播室','演播室导播工作现场']],
- ['mobile','制作现场','走进青岛广电转播车','从场馆外的转播车到车内的监看屏，了解现场画面如何汇集到制作台。',['夜幕下的青岛广电转播车','青岛广电转播车外景','转播制作监看现场']],
- ['knit','城市影像','《起风了》','给双子楼围上围巾，为回澜阁织一片飞檐。用毛线的质感重新描绘青岛地标。',['双子楼 · 围巾与绒帽','青岛电视塔','栈桥回澜阁 · 针织飞檐','五月的风 · 彩线编织']],
- ['stars','城市影像','《“星空”下的青岛》','从花石楼到老街转角，蓝色夜幕和金色灯火串起一条海边夜游路线。',['花石楼 · 海上金月','天主教堂 · 双塔星旋','基督教堂 · 钟楼夜色','老街 · 蓝调与花瀑','街角 · 星光树影']],
- ['balloon','城市影像','《“气球”幻想曲》','在情人坝的海天之间，灯塔变换形态，彩色气球从堤岸升起。',['情人坝 · 气球满天','情人坝 · 灯塔变形']]
-];
+const albums=window.qmgAlbums||[];
+for(const group of new Set(albums.map(a=>a.group))){const button=document.createElement('button');button.textContent=group;button.setAttribute('aria-pressed','false');document.querySelector('.filters').append(button)}
+if(!albums.length)document.querySelector('.grid').textContent='案例暂时无法加载，请稍后刷新。';
 const $=s=>document.querySelector(s), viewer=$('dialog');let selected,index;
 for(const album of albums){
- const [key,group,title,desc,photos]=album;
+ const {key,group,title,desc,photos}=album;
  const card=document.createElement('button');card.className='tile';card.dataset.group=group;card.setAttribute('aria-haspopup','dialog');
- card.innerHTML=`<div class="cover"><img loading="lazy" src="cases/${key}.webp" alt=""><span>${photos.length} 张</span></div><div class="info"><small>${group}</small><h2>${title}</h2><p>${desc}</p></div>`;
- card.onclick=()=>{selected=album;$('#heading').textContent=title;$('.summary').textContent=desc;$('#ask').href='./?case='+encodeURIComponent(title)+'#message';show(0);viewer.showModal();viewer.scrollTop=0};$('.grid').append(card);
+ card.innerHTML='<div class="cover"><img loading="lazy" alt=""><span></span></div><div class="info"><small></small><h2></h2><p></p></div>';
+ card.querySelector('img').src=`portfolio/${key}/cover.webp`;
+ card.querySelector('span').textContent=photos.length+' 张';
+ card.querySelector('small').textContent=group;card.querySelector('h2').textContent=title;card.querySelector('p').textContent=desc;
+ card.dataset.key=key;
+ card.onclick=()=>{selected=album;$('#heading').textContent=title;$('.summary').textContent=desc;$('#ask').href='index.html?case='+encodeURIComponent(title)+'#message';show(0);viewer.showModal();viewer.scrollTop=0};$('.grid').append(card);
 }
-function show(n){const photos=selected[4];index=(n+photos.length)%photos.length;$('#full').src=`cases/${selected[0]}-${index}.webp`;$('#full').alt=$('.caption').textContent=photos[index];$('#counter').textContent=`${index+1} / ${photos.length}`}
+function show(n){const photos=selected.photos;index=(n+photos.length)%photos.length;$('#full').src=`portfolio/${selected.key}/${index+1}.webp`;$('#full').alt=$('.caption').textContent=photos[index];$('#counter').textContent=`${index+1} / ${photos.length}`;$('#prev').hidden=$('#next').hidden=photos.length===1}
+const requested=new URLSearchParams(location.search).get('album');
+if(requested)Array.from(document.querySelectorAll('.tile')).find(card=>card.dataset.key===requested)?.click();
 const filters=document.querySelectorAll('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(f=>f.setAttribute('aria-pressed',String(b===f)));document.querySelectorAll('.tile').forEach(c=>c.hidden=b!==filters[0]&&c.dataset.group!==b.textContent)});
 $('.close').onclick=()=>viewer.close();$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
