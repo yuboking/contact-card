@@ -1,85 +1,62 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071f34">
-  <meta name="description" content="青岛市广播电视台全媒体技术中心联系方式：0532-85701836。">
-  <title>联系全媒体技术中心｜青岛市广播电视台</title>
-  <style>
-    :root { color-scheme: light; --ink: #0b2439; --muted: #5c7082; --blue: #1468a9; }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; min-width: 320px; background: #edf3f7; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-    a { -webkit-tap-highlight-color: transparent; }
-    .page { min-height: 100svh; padding: clamp(16px, 4vw, 42px); display: grid; place-items: center; }
-    .shell { width: min(100%, 980px); overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 28px 75px rgba(12, 40, 62, .15); }
-    .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 260px; padding: clamp(26px, 5vw, 52px); color: #fff; background: linear-gradient(126deg, #071b2c 3%, #0b3b5c 58%, #126d92 100%); }
-    .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .35; background: radial-gradient(circle at 78% 22%, #69dbed 0, transparent 34%), linear-gradient(145deg, transparent 35%, #1a8aba 90%); }
-    .hero::after { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -190px; top: -285px; border: 1px solid rgba(214, 244, 255, .22); border-radius: 50%; box-shadow: 0 0 0 44px rgba(214,244,255,.035), 0 0 0 110px rgba(214,244,255,.035), 0 0 0 180px rgba(214,244,255,.025); }
-    .brand { display: flex; gap: 14px; align-items: center; }
-    .brand-mark { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.52); border-radius: 12px; background: rgba(255,255,255,.09); }
-    .brand-name { font-size: clamp(16px, 2.4vw, 20px); font-weight: 650; letter-spacing: .08em; line-height: 1.4; }
-    .eyebrow { margin: 45px 0 10px; color: #9fe2ee; font-size: 12px; font-weight: 700; letter-spacing: .26em; }
-    h1 { margin: 0; font-size: clamp(30px, 5.5vw, 53px); font-weight: 680; line-height: 1.2; letter-spacing: .045em; }
-    .hero-sub { margin: 14px 0 0; color: #d2e8f1; font-size: 15px; letter-spacing: .045em; }
-    .wave { position: absolute; right: 0; bottom: 0; width: 50%; height: auto; opacity: .62; pointer-events: none; }
-    .content { padding: clamp(26px, 5vw, 53px); }
-    .section-label { display: flex; align-items: center; gap: 12px; margin: 0 0 25px; color: #62798b; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
-    .section-label::before { content: ""; width: 25px; height: 3px; border-radius: 3px; background: #1494b2; }
-    .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 38px); border: 1px solid #dce9f0; border-radius: 20px; background: linear-gradient(135deg, #f8fcfe, #edf6fa); }
-    .contact-label { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
-    .person { margin: 0 0 23px; font-size: clamp(26px, 4vw, 35px); font-weight: 700; letter-spacing: .055em; }
-    .number { display: inline-block; color: var(--ink); font-size: clamp(21px, 4.5vw, 40px); font-weight: 750; line-height: 1.2; letter-spacing: .035em; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .number:hover { color: var(--blue); }
-    .call { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 156px; min-height: 54px; padding: 13px 20px; border-radius: 12px; background: #126da6; color: #fff; font-size: 16px; font-weight: 650; text-decoration: none; box-shadow: 0 7px 16px rgba(18,109,166,.18); transition: background .2s, transform .2s; }
-    .call:hover { background: #0c547f; transform: translateY(-2px); }
-    a:focus-visible { outline: 3px solid #29b4d0; outline-offset: 4px; }
-    .foot { margin: 22px 0 0; color: #66798a; font-size: 13px; line-height: 1.7; }
-    @media (max-width: 620px) {
-      .shell { border-radius: 20px; }
-      .hero { min-height: 254px; }
-      .eyebrow { margin-top: 42px; }
-      .wave { width: 86%; }
-      .contact { grid-template-columns: 1fr; gap: 25px; }
-      .call { width: 100%; }
-      .person { margin-bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .call { transition: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#082539">
+<meta name="format-detection" content="telephone=no">
+<title>全媒体技术中心 · 青岛市广播电视台</title>
+<meta name="description" content="青岛市广播电视台全媒体技术中心，业务咨询电话 0532-85701836。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#0b2b3b;font:16px/1.6 system-ui,'PingFang SC','Microsoft YaHei',sans-serif}a{text-decoration:none;color:inherit}button,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;background:none;border:none;padding:0}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #ed9256;outline-offset:3px}h1,h2,p,figure{margin:0}.wrap{width:min(1100px,90%);margin:auto}.stage{background:#082539;color:white;position:relative;overflow:hidden}.sky{position:absolute;inset:0;transition:background .6s;background:linear-gradient(116deg,#062439 15%,#0d506a)}.art{position:absolute;right:max(0px,calc((100% - 1400px)/2));bottom:0;width:min(74%,960px);height:100%;mask-image:linear-gradient(90deg,transparent,#000 41%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 41%)}.scene{opacity:0;transition:opacity .8s}.scene.on{opacity:1}.foreground{position:relative}header,nav,.brand,.controls,.line,.actions,.row,.btn,.pager{display:flex;align-items:center}header,.line,.row{justify-content:space-between}header{height:84px;border-bottom:1px solid #ffffff33}.brand{gap:13px;font-size:20px;font-weight:650;letter-spacing:.06em}.brand svg{color:#78e3dd}nav{gap:32px;font-size:15px}nav a:hover{color:#77efe1}.intro{padding:85px 0 94px}.tag{display:flex;align-items:center;gap:12px;letter-spacing:.2em;font-size:12px;color:#98ebe0;font-weight:600}.tag:before{content:'';width:30px;height:2px;background:currentColor}h1{font-size:clamp(40px,5.1vw,68px);line-height:1.22;letter-spacing:.03em;margin:15px 0}.lead{font-size:18px;letter-spacing:.1em;color:#d5ecf2}.controls{gap:16px;margin-top:54px;font-size:14px}.pager{gap:7px}.pager button{height:40px;width:28px;display:grid;place-items:center}.pager button:after{content:'';height:3px;width:100%;background:#ffffff55;border-radius:6px}.pager [aria-pressed=true]:after{background:#81f2df}.pause{width:36px;height:36px;border:1px solid #ffffff59;border-radius:50%;font-size:13px}.caption{min-width:5em}.card{background:white;padding:36px 42px;border-radius:21px;box-shadow:0 9px 36px #06253909}.contact{position:relative;margin-top:-40px;gap:24px}.small{font-size:14px;color:#526c79;letter-spacing:.06em}.tel{display:block;font-size:clamp(32px,4.2vw,50px);font-weight:720;letter-spacing:.02em;line-height:1.3;font-variant-numeric:tabular-nums}.actions{gap:12px}.btn{gap:9px;justify-content:center;min-height:52px;border-radius:12px;padding:0 24px;font-weight:650;background:#086965;color:white}.btn:hover{background:#075851}.alt{background:#e8f4f3;color:#08645f}.alt:hover{background:#d8ebe9}.guest{margin:24px auto 0;display:grid;grid-template-columns:1fr 1.25fr;gap:48px}h2{font-size:26px;letter-spacing:.04em;margin-bottom:9px}.desc{color:#526c79;font-size:15px;line-height:1.85}.link{color:#086965;font-weight:600;display:inline-block;margin-top:18px}.wall{margin-top:20px}.post{border-left:3px solid #70c9be;padding-left:14px;overflow-wrap:anywhere;margin-bottom:16px;white-space:pre-line}.post small{display:block;color:#526c79}.field{display:block;font-weight:600;margin-bottom:10px}textarea{width:100%;resize:vertical;border:1px solid #ccdce0;background:#f8fafb;border-radius:12px;padding:14px;min-height:116px;display:block}.row{margin-top:14px;gap:12px}.row .btn{font-size:15px;min-height:46px}.notice{font-size:13px;color:#536b78;margin-top:10px}footer{color:#5c727d;text-align:center;font-size:13px;padding:30px 0 40px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:10px;background:#09293c;color:white;padding:10px 20px;width:max-content;max-width:90%;z-index:3}#toast:empty{display:none}
+@media(max-width:850px){.card{padding:28px}.actions .btn{padding:0 16px}.guest{gap:24px}.art{width:82%}.intro{padding-top:65px}}
+@media(max-width:720px){header{height:64px}.brand{font-size:16px;gap:8px}.brand svg{width:28px}nav{font-size:14px;gap:16px}.art{height:300px;width:100%;mask-image:linear-gradient(transparent,#000 36%);-webkit-mask-image:linear-gradient(transparent,#000 36%)}.intro{padding:28px 0 48px}.tag{font-size:10px}h1{font-size:clamp(31px,8.7vw,46px);margin:8px 0}.lead{font-size:14px;text-shadow:0 1px 5px #072d40}.controls{margin-top:116px;gap:10px;text-shadow:0 1px 3px #082539}.pause{background:#05293980}.card{padding:22px;border-radius:17px}.contact{display:block;margin-top:-28px}.tel{font-size:clamp(29px,8.9vw,42px);margin:4px 0 16px}.actions .btn{flex:1;padding:0 5px;font-size:15px;min-height:48px}.guest{grid-template-columns:1fr;margin-top:16px;gap:20px}h2{font-size:22px}.link{margin-top:10px}.wall:empty{margin:0}.row .btn{padding:0 14px}.small{font-size:13px}footer{font-size:12px}}
+@media(max-width:360px){nav a:first-child{display:none}.card{padding:17px}.brand{letter-spacing:0}.controls{margin-top:92px}}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+</style>
 </head>
 <body>
-  <div class="page">
-    <main class="shell">
-      <header class="hero">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="9" stroke="white" stroke-width="1.5" opacity=".85"/><path d="M7 16c3-3 6-3 9 0s5 3 8 0M7 20c3-3 6-3 9 0" stroke="#9FE2EE" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </span>
-          <span class="brand-name">青岛市广播电视台</span>
-        </div>
-        <p class="eyebrow">CONTACT · 联系我们</p>
-        <h1>全媒体技术中心</h1>
-        <p class="hero-sub">期待与您沟通交流</p>
-        <svg class="wave" viewBox="0 0 500 150" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 85c92-84 137 75 235 0s147-57 265-1M0 111c92-84 137 75 235 0s147-57 265-1M0 137c92-84 137 75 235 0s147-57 265-1" stroke="#A9E6F0" stroke-width="1.5" opacity=".45"/></svg>
-      </header>
-      <section class="content" aria-label="联系方式">
-        <p class="section-label">业务联系</p>
-        <div class="contact">
-          <div>
-            <p class="contact-label">联系部门</p>
-            <p class="person">全媒体技术中心</p>
-            <p class="contact-label">联系电话</p>
-            <a class="number" href="tel:053285701836" aria-label="拨打 0532-85701836">0532-85701836</a>
-          </div>
-          <a class="call" href="tel:053285701836" aria-label="拨打全媒体技术中心电话 0532-85701836">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6.7 3.5 9 3a1 1 0 0 1 1.1.6l1.4 3.3a1 1 0 0 1-.3 1.1L9.5 9.6a14 14 0 0 0 4.9 4.9l1.6-1.7a1 1 0 0 1 1.1-.3l3.3 1.4A1 1 0 0 1 21 15l-.5 2.3a2 2 0 0 1-2 1.7A15.5 15.5 0 0 1 5 5.5a2 2 0 0 1 1.7-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            一键拨打
-          </a>
-        </div>
-        <p class="foot">点击电话号码或按钮，即可在手机上发起拨号。</p>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+<div class="stage">
+<div class="sky"></div>
+<svg class="art" viewBox="0 0 900 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#0b304c"/><stop offset=".5" stop-color="#4589a1"/><stop offset=".74" stop-color="#ffbd89"/><stop offset="1" stop-color="#154863"/></linearGradient>
+ <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#2d8292"/><stop offset="1" stop-color="#062638"/></linearGradient>
+ <linearGradient id="red" x2=".2" y2="1"><stop stop-color="#ffab68"/><stop offset=".42" stop-color="#fe5744"/><stop offset="1" stop-color="#ac233a"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#75f4ed" stop-opacity=".62"/><stop offset="1" stop-color="#6dedff" stop-opacity="0"/></linearGradient>
+ <pattern id="glass" width="9" height="11" patternUnits="userSpaceOnUse"><rect width="9" height="11" fill="#164863"/><path d="M1 1h5" stroke="#79b2b9" stroke-width="3"/></pattern>
+ <g id="city"><path fill="#24586a" d="M0 394V299h64v26h99v-24h42v-36h26v54h46v-41h35v-65h26v78h24v-39h64v66h35v-40h39v30h85v-49h31v51h69v-30h44v24h32v-50h46v-15h30v70h73v85Z"/><path fill="#10364c" d="M0 395v-65h219v-31h67v36h73v-62h28v-59l22-20v116h32v-52h29v69h52v-95l16-23 17 23v84h18v-49h47v48h112v-71h19v-20h21v87h39v-38h49v45h40v77Z"/><path fill="url(#glass)" d="M326 365V251h26v114zm93 0V230l15 9v126zm63 0V190l23-19v194zm79 0v-83h21v83zm209 0V198l19-9v176zm67 0V252h24v113z"/><path fill="#092c41" d="M0 393v-37h338v-21h36v18h72v-13h42v19h56v-37h34v29h234v-30h45v24h43v48Z"/></g>
+ <g id="sea"><path fill="url(#bay)" d="M0 389h900v151H0z"/><path stroke="#87d9d9" opacity=".5" stroke-width="2" d="M50 397h500m60 0h235M307 418h130m43-10h90m42 7h133m55 14h68m-230 30h213m-530-19h213m-12 31h109m-202 24h151"/><path stroke="#fbd296" stroke-linecap="round" stroke-width="3" opacity=".77" d="M550 395h93m-65 7h39m-70 7h97m-55 7h23m-50 7h58m-68 9h42m-9 8h41m-76 9h39m-12 10h66"/></g>
+</defs>
+<g class="scene on"><path fill="url(#dusk)" d="M0 0h900v540H0z"/><circle cx="597" cy="245" r="94" fill="#ffdb9c" opacity=".15"/><circle cx="597" cy="245" r="66" fill="#ffe1af"/><path fill="#468099" d="M0 370l270-132 80 46 90-20 78 59 111-34 138-47 133 55v106H0Z"/><use href="#city"/>
+<g transform="translate(675 298) rotate(-10)" fill="url(#red)"><path d="M-50 94Q29 52-26 1L42-40Q-11 31 47 94Z"/><path d="M-60 72Q-93 32 61 13Q87 32 20 56Q58 33-60 72M-65 41Q-96 9 51-15Q94 1-5 25Q47-1-65 41M-58 10Q-95-22 30-49Q92-44-10-6Q33-37-58 10M-43-24Q-66-59 26-93Q65-85-6-43Q28-76-43-24"/></g>
+<path d="M493 388q209-27 407-10v15H493" fill="#09293e"/><use href="#sea"/><path d="M435 148q10-6 21 4 6-13 18-12m-8 29q9-5 15 2 5-9 13-8" stroke="#eff8f5" stroke-width="2" fill="none"/></g>
+<g class="scene"><path fill="#092338" d="M0 0h900v540H0z"/><g fill="url(#light)"><path d="M430 70h20l325 356H506Z M838 70h-23L448 426h264Z"/></g><path stroke="#426179" stroke-width="7" d="M260 74h640M260 100h640"/><rect x="410" y="157" width="422" height="218" rx="9" fill="#164861" stroke="#74dcd7" stroke-width="3"/><g transform="translate(414 172) scale(.46)"><use href="#city"/></g><path fill="#33beb2" d="M0 411h900v129H0z" opacity=".26"/><ellipse cx="620" cy="424" rx="199" ry="21" fill="#78e6dc" opacity=".65"/><path fill="#0a2d46" stroke="#589caa" stroke-width="3" d="M494 354h287l-46 60H539Z"/><path d="M509 371h253" stroke="#90fcdf" stroke-width="5"/><g transform="translate(692 276)" fill="#061d30" stroke="#2f6376" stroke-width="3"><path d="M55 75L-5 260m60-185 16 185M55 75l114 182" stroke="#091c2b" stroke-width="13"/><rect width="139" height="82" rx="8"/><path d="M0 23l-47-17v65L0 55zM54 0v-28h62V0Z"/><circle cx="119" cy="17" r="5" fill="#ff6656" stroke="none"/></g></g>
+<g class="scene"><path fill="#07344c" d="M0 0h900v540H0z"/><g stroke="#59e5db" fill="none" opacity=".5"><circle cx="635" cy="196" r="56"/><circle cx="635" cy="196" r="96"/><circle cx="635" cy="196" r="145"/><circle cx="635" cy="196" r="215"/><circle cx="635" cy="196" r="305"/></g><use href="#city"/><path d="M577 394l58-198 58 198m-91-80h66l-83 66h100l-78-66 49-42h-42l43 42" stroke="#91e7de" stroke-width="5" fill="none"/><circle cx="635" cy="196" r="11" fill="#ff9567"/><use href="#sea"/><path d="M0 344h310l16-21 15 40 14-79 19 122 25-168 22 135 18-62 10 33h90m166 0h39l10-29 17 59 18-111 20 120 20-72 15 33h56" stroke="#6ff2d4" stroke-width="3" fill="none"/></g>
+</svg>
+<div class="wrap foreground">
+<header><div class="brand"><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 14v6m6-12v16m6-21v26m6-19v12m6-16v19m6-12v6"/></svg>青岛市广播电视台</div><nav><a href="#contact">联系</a><a href="#message">留言</a></nav></header>
+<div class="intro"><div class="tag">QINGDAO · 青岛</div><h1>全媒体技术中心</h1><p class="lead">业务咨询与技术交流</p>
+<div class="controls" role="group" aria-label="主题插画轮播"><div class="pager"><button aria-label="山海青岛" aria-pressed="true"></button><button aria-label="演播现场" aria-pressed="false"></button><button aria-label="信号传输" aria-pressed="false"></button></div><span class="caption">山海青岛</span><button class="pause" aria-label="暂停轮播">Ⅱ</button></div></div>
+</div></div>
+<main class="wrap">
+<section class="card line contact" id="contact" aria-label="联系电话"><div><p class="small">全媒体技术中心 · 联系电话</p><a class="tel" href="tel:053285701836">0532-85701836</a></div>
+<div class="actions"><a class="btn" href="tel:053285701836"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4q0 2-4 1A19 19 0 0 1 3 7Q2 3 4 3Z"/></svg>拨打电话</a><button class="btn alt" id="copy">复制号码</button></div></section>
+<section class="card guest" id="message"><div><h2>留言交流</h2><p class="desc">想了解哪方面的技术，或有合作建议？欢迎留言。具体业务和涉及个人信息的事项，请直接致电。</p><div class="wall" id="wall"></div><a class="link" href="https://github.com/yuboking/contact-card/issues" target="_blank" rel="noopener noreferrer">查看 GitHub 公开留言 ↗</a></div>
+<form id="compose"><label class="field" for="text">写一条公开留言</label><textarea id="text" maxlength="200" required placeholder="请勿填写手机号、邮箱或内部资料。"></textarea><div class="row"><span class="small" id="count">0 / 200</span><button class="btn" type="submit">前往 GitHub 确认 ↗</button></div><p class="notice">需登录 GitHub 并在新页面提交。留言在 GitHub 公开，本站仅展示经筛选的留言。</p></form></section>
+</main><footer>青岛市广播电视台 · 全媒体技术中心</footer><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const scenes=document.querySelectorAll('.scene'),dots=document.querySelectorAll('.pager button');
+let current=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){current=i;scenes.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.setAttribute('aria-pressed',String(k===i)));$('.caption').textContent=dots[i].getAttribute('aria-label')}
+function schedule(){clearInterval(timer);if(playing&&!document.hidden)timer=setInterval(()=>show((current+1)%dots.length),6000);$('.pause').textContent=playing?'Ⅱ':'▶';$('.pause').setAttribute('aria-label',playing?'暂停轮播':'播放轮播')}
+dots.forEach((d,i)=>d.onclick=()=>{show(i);schedule()});$('.pause').onclick=()=>{playing=!playing;schedule()};document.addEventListener('visibilitychange',schedule);schedule();
+let clearToast;function say(msg){$('#toast').textContent=msg;clearTimeout(clearToast);clearToast=setTimeout(()=>$('#toast').textContent='',3000)}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('.tel').textContent);say('电话号码已复制')}catch{const r=document.createRange();r.selectNodeContents($('.tel'));const s=getSelection();s.removeAllRanges();s.addRange(r);say('请选择复制，或长按号码复制')}};
+$('#text').oninput=e=>$('#count').textContent=e.target.value.length+' / 200';
+$('#compose').onsubmit=e=>{e.preventDefault();const body=$('#text').value.trim();if(!body){say('请先填写留言内容');return}const u=new URL('https://github.com/yuboking/contact-card/issues/new');u.searchParams.set('title','网站留言：'+Array.from(body).slice(0,18).join(''));u.searchParams.set('body',body);window.location.assign(u.href)};
+// Display only reviewed excerpts, not the original posts that visitors can edit.
+if(location.protocol==='https:'||location.protocol==='http:')fetch('./featured.json').then(r=>r.ok?r.json():[]).then(items=>{for(const text of items.slice(0,3)){if(typeof text!=='string'||!text.trim())continue;const p=document.createElement('p');p.className='post';p.textContent=text;$('#wall').append(p)}}).catch(()=>{});
+</script>
+</body></html>
