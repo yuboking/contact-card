@@ -6,7 +6,7 @@ const p={sky:['#150e2e','#511731','#ba3935','#ff995e'],hill:'#38152c',water:'#30
 const locations=[[.22,.44],[.455,.285],[.83,.58]],burstDuration=4,settleAfter=burstDuration+1.5;
 const settled=()=>finish!==null&&time-finish>=settleAfter;
 const queue=[];
-const wish='愿青岛广电声传万家，光映山海。';
+const tagline='声传山海，光映万家，与青岛同频。';
 const tau=2*Math.PI, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 let c=ctx,w,h,dpr,small,tx,ty,unit,seed=7;
@@ -146,7 +146,7 @@ function render(dt){
   if(active&&(!queue.length||queue[0]===s)&&Math.hypot(bird.x-x,bird.y-y)<(small?23:28)){
    if(queue[0]===s)queue.shift();
    s.taken=true;score++;burst(x,y,28,100);$('#score').textContent=`✦ ${score} / ${stars.length}`;
-   $('#guide').textContent=['','Q 已点亮 · 还差两颗','QM 已点亮 · 再点一颗',wish][score];
+   $('#guide').textContent=['','Q 已点亮 · 还差两颗','QM 已点亮 · 再点一颗',tagline][score];
    if(score===stars.length){finish=time;lastBurst=-1;canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');try{sessionStorage.setItem('qmg3-won','1')}catch{}}
    continue;
   }
@@ -204,7 +204,7 @@ makeGlyph();resize();
 let restored=false;
 try{restored=sessionStorage.getItem('qmg3-won')==='1'}catch{}
 if(restored){
- score=stars.length;finish=time-settleAfter;$('#score').textContent='✦ 3 / 3';$('#guide').textContent=wish;
+ score=stars.length;finish=time-settleAfter;$('#score').textContent='✦ 3 / 3';$('#guide').textContent=tagline;
  canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');render(0);
 }
 schedule();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',schedule);
