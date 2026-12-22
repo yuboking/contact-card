@@ -6,6 +6,7 @@ const p={sky:['#150e2e','#511731','#ba3935','#ff995e'],hill:'#38152c',water:'#30
 const locations=[[.22,.44],[.455,.285],[.83,.58]],burstDuration=4,settleAfter=burstDuration+1.5;
 const settled=()=>finish!==null&&time-finish>=settleAfter;
 const queue=[];
+const wish='愿青岛广电声传万家，光映山海。';
 const tau=2*Math.PI, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 let c=ctx,w,h,dpr,small,tx,ty,unit,seed=7;
@@ -145,7 +146,7 @@ function render(dt){
   if(active&&(!queue.length||queue[0]===s)&&Math.hypot(bird.x-x,bird.y-y)<(small?23:28)){
    if(queue[0]===s)queue.shift();
    s.taken=true;score++;burst(x,y,28,100);$('#score').textContent=`✦ ${score} / ${stars.length}`;
-   $('#guide').textContent=['','Q 已点亮 · 还差两颗','QM 已点亮 · 再点一颗','QMG 已点亮 · 青岛市广播电视台'][score];
+   $('#guide').textContent=['','Q 已点亮 · 还差两颗','QM 已点亮 · 再点一颗',wish][score];
    if(score===stars.length){finish=time;lastBurst=-1;canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');try{sessionStorage.setItem('qmg3-won','1')}catch{}}
    continue;
   }
@@ -195,7 +196,7 @@ canvas.onkeydown=e=>{const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1
 $('#motion').onclick=()=>{paused=!paused;schedule()};
 $('#again').onclick=()=>{try{sessionStorage.removeItem('qmg3-won')}catch{}reset();paused=false;schedule()};
 $('#save').onclick=()=>{
- const out=document.createElement('canvas');out.width=canvas.width;const bar=Math.round(Math.min(70,w*.105)*dpr);out.height=canvas.height+bar;const g=out.getContext('2d');g.drawImage(canvas,0,0);g.fillStyle=p.water;g.fillRect(0,canvas.height,out.width,bar);g.font=`600 ${Math.round(bar*.35)}px sans-serif`;g.textBaseline='middle';g.fillStyle=p.white;g.fillText('QMG  ·  凤凰追光  /  '+p.name,bar*.45,canvas.height+bar/2);g.textAlign='right';g.fillText('青岛市广播电视台',out.width-bar*.45,canvas.height+bar/2);
+ const out=document.createElement('canvas');out.width=canvas.width;const bar=Math.round(Math.min(70,w*.105)*dpr);out.height=canvas.height+bar;const g=out.getContext('2d');g.drawImage(canvas,0,0);g.fillStyle=p.water;g.fillRect(0,canvas.height,out.width,bar);g.font=`600 ${Math.round(bar*.35)}px sans-serif`;g.textBaseline='middle';g.fillStyle=p.white;g.fillText('QMG  ·  点亮青岛  /  融无限 向深蓝',bar*.45,canvas.height+bar/2);g.textAlign='right';g.fillText('青岛市广播电视台',out.width-bar*.45,canvas.height+bar/2);
  $('#download').href=$('#poster').src=out.toDataURL('image/png');$('dialog').showModal();
 };
 $('#close').onclick=()=>$('dialog').close();
@@ -203,7 +204,7 @@ makeGlyph();resize();
 let restored=false;
 try{restored=sessionStorage.getItem('qmg3-won')==='1'}catch{}
 if(restored){
- score=stars.length;finish=time-settleAfter;$('#score').textContent='✦ 3 / 3';$('#guide').textContent='QMG 已点亮 · 青岛市广播电视台';
+ score=stars.length;finish=time-settleAfter;$('#score').textContent='✦ 3 / 3';$('#guide').textContent=wish;
  canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');render(0);
 }
 schedule();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',schedule);
