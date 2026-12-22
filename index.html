@@ -8,7 +8,7 @@
 <title>全媒体技术中心 · 青岛市广播电视台</title>
 <meta name="description" content="青岛市广播电视台全媒体技术中心，业务咨询电话 0532-85701836。浏览制作案例，体验青岛电视塔夜景互动游戏。">
 <link rel="icon" href="haiyan-2026.png">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=qmg3">
 <meta name="color-scheme" content="light">
 </head>
 <body>
@@ -18,10 +18,10 @@
 <section class="card contact" id="contact"><div><h1>业务咨询</h1><a class="tel" href="tel:053285701836">0532-85701836</a></div>
 <div class="actions"><a class="btn" href="tel:053285701836">拨打电话</a><button class="btn alt" id="copy">复制号码</button><a class="btn alt" href="#message">在线留言</a></div></section>
 <section class="card gallery" id="play" aria-label="互动游戏：凤凰追光">
-<div class="frame"><canvas id="sky" tabindex="0" role="application" aria-label="引导凤凰收集五颗星。点击星星、拖动或使用方向键。"></canvas>
-<div class="overlay"><div><h2>凤凰追光</h2><p>青岛 · 电视塔之夜</p></div><div class="meter"><span id="score" role="status">✦ 0 / 5</span><button id="motion" aria-label="暂停游戏">Ⅱ</button></div></div>
-<div id="guide">点击星星，引凤凰点亮 QMG 电视塔</div></div>
-<div class="tools"><div class="looks" role="group" aria-label="切换夜景主题"><button aria-pressed="true"><i></i>新春红金</button><button aria-pressed="false"><i></i>碧海</button><button aria-pressed="false"><i></i>星紫</button></div><button id="again">重玩</button><button id="save">保存作品 ↓</button></div></section>
+<div class="frame"><canvas id="sky" tabindex="0" role="application" aria-label="点击三颗发光的星，或用方向键引导凤凰。"></canvas>
+<div class="overlay"><div><h2>凤凰追光</h2><p>青岛 · 电视塔之夜</p></div><div class="meter"><span id="score" role="status">✦ 0 / 3</span><button id="motion" aria-label="暂停游戏">Ⅱ</button></div></div>
+<div id="guide">点击 3 颗发光的星，点亮 QMG</div></div>
+<div class="tools"><button id="again">↻ 重玩</button><button id="save">保存作品 ↓</button></div></section>
 <a href="cases.html" class="card showcase"><div class="row"><h2>精彩案例</h2><b>查看全部 6 组 ↗</b></div><div class="tiles"><figure><img src="cases/sports.webp" alt=""><figcaption>赛事转播</figcaption></figure><figure><img src="cases/studio.webp" alt=""><figcaption>虚拟演播</figcaption></figure><figure><img src="cases/stars.webp" alt=""><figcaption>城市影像</figcaption></figure></div></a>
 <section class="card guest" id="message"><div><h2>在线留言</h2><p class="desc">想咨询技术服务或洽谈合作？请留下联系电话和需求，方便我们回复您。</p><p class="notice">无需登录，留言不会在本站公开。请勿提交敏感信息或内部资料。</p></div>
 <form id="compose" method="post" action="https://api.web3forms.com/submit">
@@ -36,5 +36,5 @@
 <footer>青岛市广播电视台 · 全媒体技术中心</footer>
 <dialog><img id="poster" alt="凤凰追光 · 作品预览"><p>长按图片保存，或点击下载。</p><div class="actions"><button class="btn alt" id="close">继续玩</button><a class="btn" id="download" download="凤凰追光.png">下载图片</a></div></dialog>
 <div id="toast" role="status"></div>
-<script src="contact.js"></script><script src="studio.js"></script>
+<script src="contact.js"></script><script src="studio.js?v=qmg3"></script>
 </body></html>

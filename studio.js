@@ -1,15 +1,14 @@
-// The skyline is drawn once per theme. Only the light, wings, water and particles animate.
+// Cache the skyline. Stop the animation entirely when the last firework fades.
 (()=>{
 'use strict';
-const canvas=$('#sky'),ctx=canvas.getContext('2d'),stage=$('#play'),bg=document.createElement('canvas');
-const themes=[
- {sky:['#150e2e','#511731','#ba3935','#ff995e'],hill:'#38152c',water:'#301128',hot:'#ff4732',light:'#ffc354',white:'#fff4bc',trim:'#ff8263',name:'新春红金'},
- {sky:['#06142e','#113967','#15799b','#ffb587'],hill:'#083450',water:'#051e3b',hot:'#078cea',light:'#55f7e3',white:'#eafffa',trim:'#7bcaff',name:'碧海'},
- {sky:['#100d2a','#2e216a','#86459f','#f89fb4'],hill:'#261447',water:'#150f32',hot:'#9e60ff',light:'#ff9fe1',white:'#fff5e4',trim:'#88dcff',name:'星紫'}
-];
+const canvas=$('#sky'),ctx=canvas.getContext('2d'),bg=document.createElement('canvas');
+const p={sky:['#150e2e','#511731','#ba3935','#ff995e'],hill:'#38152c',water:'#301128',hot:'#ff4732',light:'#ffc354',white:'#fff4bc',trim:'#ff8263',name:'新春红金'};
+const locations=[[.22,.44],[.455,.285],[.83,.58]],burstDuration=4,settleAfter=burstDuration+1.5;
+const settled=()=>finish!==null&&time-finish>=settleAfter;
+const queue=[];
 const tau=2*Math.PI, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-let c=ctx,w,h,dpr,small,tx,ty,unit,theme=0,p=themes[0],seed=7;
+let c=ctx,w,h,dpr,small,tx,ty,unit,seed=7;
 let paused=reduced,visible=true,frame=0,prev=0,time=0,finish=null,lastBurst=-1;
 let stars=[],sparks=[],glyph=[],ribbon=[],bird,aim,held=false,score=0,active=false;
 const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
@@ -62,22 +61,9 @@ function tower(lit){
  for(const [y,r] of [[81,10],[92,15],[103,21],[119,33],[135,28],[148,19],[278,43]]){
   oval(0,y+5,r,6,p.water);fill(-r,y,r*2,5,p.hill);for(let i=-r+2;i<r;i+=4)fill(i,y,1.8,4,p.white);
   oval(0,y,r+2,2.6,edge);line(-r,y,r,y,p.white,1.3);if(lit>0)glow(0,y,r*1.8,p.light,lit*.38);
-  if(theme===0&&r>16){
+  if(r>16){
    for(const side of [-1,1]){const X=side*(r+5);line(side*r*.65,y,X,y-4,p.light,2);line(X,y-4,X,y+5,p.trim);dot(X,y+5,1.8,p.white)}
   }
- }
- if(theme===1){
-  for(let n=0;n<3;n++){
-   c.beginPath();c.ellipse(0,104+n*20,32+n*9,9,-.23,0,tau);c.strokeStyle=p.light;c.lineWidth=1.5;c.stroke();
-   const a=time*1.6+n*2;dot(Math.cos(a)*(32+n*9),104+n*20+9*Math.sin(a)-Math.cos(a)*(7+n*2),3,p.white)
-  }
-  for(let j=0;j<48;j++){const x=Math.sin(j*.2+time*2)*(15+j*.36);dot(x,152+j*2.8,1.4,p.light)}
- }else if(theme===2){
-  for(const side of [-1,1]){
-   line(0,43,side*47,126,p.trim);line(side*47,126,0,168,p.trim);line(0,71,side*47,126,p.light);
-   diamond(side*47,126,8+Math.sin(time*3),p.white);diamond(side*24,86,4,p.light);
-  }
-  diamond(0,-8,12,p.white);
  }
  line(0,0,0,-10,p.white,1.3);glow(0,-9,17+5*Math.sin(time*4),p.hot,.95);dot(0,-9,2.6,p.white);
  c.textAlign='center';c.textBaseline='middle';c.font='900 21px Arial';
@@ -135,19 +121,20 @@ function makeGlyph(){
 }
 function finale(elapsed,lit){
  const x=w*(small?.346:.34),y=h*.39,S=Math.min(w*(small?.57:.67)/270,h*.0041);
- if(elapsed<9&&Math.floor(elapsed*2.2)>lastBurst){lastBurst=Math.floor(elapsed*2.2);burst(w*(.12+.76*Math.random()),h*(.22+.38*Math.random()),62,h*.36)}
- if(elapsed<10){c.save();c.globalAlpha=lit*clamp(10-elapsed,0,1);glow(x,y,115*S,p.hill,.85);
-  for(const [a,b,v] of glyph){const k=(1-lit)*(1-lit);dot(x+a*S+k*Math.cos(v*tau)*w*.4,y+b*S+k*Math.sin(v*tau)*h*.4,Math.max(1,S*1.75),Math.sin(v*20+time*6)>.2?p.white:p.light)}c.restore()}
+ if(elapsed<burstDuration&&Math.floor(elapsed*2.2)>lastBurst){lastBurst=Math.floor(elapsed*2.2);burst(w*(.12+.76*Math.random()),h*(.22+.38*Math.random()),62,h*.36)}
+ c.save();c.globalAlpha=lit;glow(x,y,115*S,p.hill,.85);
+  for(const [a,b,v] of glyph){const k=(1-lit)*(1-lit);dot(x+a*S+k*Math.cos(v*tau)*w*.4,y+b*S+k*Math.sin(v*tau)*h*.4,Math.max(1,S*1.75),Math.sin(v*20+time*6)>.2?p.white:p.light)}c.restore();
 }
 function render(dt){
  c.drawImage(bg,0,0,w,h);const elapsed=finish===null?0:time-finish,t=clamp(elapsed/2,0,1),lit=t*t*(3-2*t);
- if(!theme){for(let j=0;j<4;j++)if(!(small&&lit>0&&j<2))lantern(w*[.06,.14,.88,.95][j],h*[.36,.30,.26,.39][j],(small?.49:.8)*(j%2?1.13:.84))}
+ for(let j=0;j<4;j++)if(!(small&&lit>0&&j<2))lantern(w*[.06,.14,.88,.95][j],h*[.36,.30,.26,.39][j],(small?.49:.8)*(j%2?1.13:.84));
  for(let j=0;j<45;j++){const x=w*((j*.37631)%1),y=h*((j*.28751)% .68);diamond(x,y,1.7+Math.sin(time*1.9+j),p.white+'97')}
  for(let j=0;j<49;j++){const x=w*.79+Math.sin(j*76+time*1.4)*w*.034,y=h*(.841+.0031*j);line(x,y,x+5+Math.sin(j*34+time)*6,y,p.light+'92',1.1)}
  if(lit){c.save();c.globalAlpha=lit*.27;for(let i=-2;i<=2;i++){const end=tx+h*(i*.45+Math.sin(time+i)*.24);c.beginPath();c.moveTo(tx,ty+unit*120);c.lineTo(end-40,0);c.lineTo(end+40,0);c.fillStyle=gradient(0,ty+unit*120,[p.light+'00',p.light]);c.fill()}c.restore()}
  tower(lit);
- if(!active){aim.x=w*(.39+.145*Math.sin(time*.64));aim.y=h*(.51+.09*Math.cos(time*.93))}
- if(finish!==null){aim.x=w*(.51+.27*Math.sin(elapsed*.98));aim.y=h*(.61+.09*Math.sin(elapsed*1.8))}
+ if(finish!==null){finale(elapsed,lit);fireworks(dt);return}
+ if(!active){aim.x=w*(.385+.075*Math.sin(time*.64));aim.y=h*(.565+.045*Math.cos(time*.93))}
+ if(queue.length)aim={x:queue[0].x*w,y:queue[0].y*h};
  const dx=aim.x-bird.x,dy=aim.y-bird.y;
  if(Math.abs(dx)>6)bird.dir=dx<0?Math.PI:0;
  const f=1-Math.exp(-dt*7);bird.x+=dx*f;bird.y+=dy*f;
@@ -155,50 +142,70 @@ function render(dt){
  for(const [j,s] of stars.entries()){
   if(s.taken)continue;
   const x=s.x*w,y=s.y*h;
-  if(active&&Math.hypot(bird.x-x,bird.y-y)<(small?24:30)){
-   s.taken=true;score++;burst(x,y,28,100);$('#score').textContent=`✦ ${score} / 5`;
-   $('#guide').textContent=['','Q 已点亮 · 继续追星','QM 已点亮 · 再点一颗','QMG 已点亮 · 还差两颗','最后一颗，点亮整座塔！','烟花绽放！点击「重玩」再来一次'][score];
-   if(score===5){finish=time;lastBurst=-1}continue;
+  if(active&&(!queue.length||queue[0]===s)&&Math.hypot(bird.x-x,bird.y-y)<(small?23:28)){
+   if(queue[0]===s)queue.shift();
+   s.taken=true;score++;burst(x,y,28,100);$('#score').textContent=`✦ ${score} / ${stars.length}`;
+   $('#guide').textContent=['','Q 已点亮 · 还差两颗','QM 已点亮 · 再点一颗','QMG 已点亮 · 青岛市广播电视台'][score];
+   if(score===stars.length){finish=time;lastBurst=-1;canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');try{sessionStorage.setItem('qmg3-won','1')}catch{}}
+   continue;
+  }
+  // Two staggered, fading rings mark each tap target.
+  for(const offset of [0,.5]){
+   const phase=(time*.67+j*.27+offset)%1;
+   c.beginPath();c.arc(x,y,15+phase*(small?26:34),0,tau);
+   c.strokeStyle=`rgba(255,230,139,${.92*(1-phase)})`;c.lineWidth=2.3-phase;c.stroke();
   }
   const a=Math.sin(time*3+j);glow(x,y,32+a*4,'#ffb531',.86);c.beginPath();c.arc(x,y,16+a*2,0,tau);c.strokeStyle='#ffeda989';c.lineWidth=1;c.stroke();diamond(x,y,13+a*2,'#ffda5d');diamond(x,y,8+a,'#fffde3');
  }
- phoenix(lit);if(finish!==null)finale(elapsed,lit);fireworks(dt);
+ if(finish===null)phoenix(0);fireworks(dt);
 }
 function tick(now){
  frame=0;if(paused||document.hidden||!visible)return;
  if(now-prev>=1000/45){const dt=prev?Math.min((now-prev)/1000,.06):0;prev=now;time+=dt;render(dt)}
+ if(settled()){$('#motion').hidden=true;return}
  frame=requestAnimationFrame(tick);
 }
-function schedule(){cancelAnimationFrame(frame);prev=0;$('#motion').textContent=paused?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',paused?'继续游戏':'暂停游戏');if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+function schedule(){cancelAnimationFrame(frame);prev=0;$('#motion').textContent=paused?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',paused?'继续游戏':'暂停游戏');$('#motion').hidden=settled();if(!settled()&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
 function reset(){
- stars=[[.22,.42],[.43,.25],[.51,.65],[.82,.55],[.28,.72]].map(([x,y])=>({x,y,taken:false}));
+ queue.length=0;stars=locations.map(([x,y])=>({x,y,taken:false}));
+ canvas.style.cursor='pointer';canvas.setAttribute('aria-label','点击三颗发光的星，或用方向键引导凤凰。');
  bird={x:w*.38,y:h*.54,dir:0};aim={...bird};active=false;score=0;finish=null;ribbon=[];sparks=[];
- $('#score').textContent='✦ 0 / 5';$('#guide').textContent='点击星星，引凤凰点亮 QMG 电视塔';render(0);
+ $('#score').textContent='✦ 0 / 3';$('#guide').textContent='点击 3 颗发光的星，点亮 QMG';render(0);
 }
 function resize(){
  const oldW=w,oldH=h;w=canvas.clientWidth;h=canvas.clientHeight;small=w<620;if(!w||!h)return;
  dpr=Math.min(devicePixelRatio||1,2);bg.width=canvas.width=Math.round(w*dpr);bg.height=canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- tx=w*.655;ty=h*.117;unit=h*.00231;city();
+ tx=w*.655;ty=h*(small?.177:.117);unit=h*(small?.00210:.00231);city();
  if(!bird)reset();else{for(const q of [bird,aim,...ribbon]){q.x*=w/oldW;q.y*=h/oldH}render(0)}
 }
-function steer(x,y){
+function steer(x,y,tap=false){
+ if(finish!==null)return;
  if(paused){paused=false;schedule()}
- if(finish!==null)return;active=true;
- const hit=stars.find(s=>!s.taken&&Math.hypot(x-w*s.x,y-h*s.y)<32);
+ active=true;
+ const hit=stars.find(s=>!s.taken&&Math.hypot(x-w*s.x,y-h*s.y)<(small?40:34));
+ if(tap&&hit&&!queue.includes(hit))queue.push(hit);
  aim={x:hit?hit.x*w:clamp(x,10,w-10),y:hit?hit.y*h:clamp(y,16,h-10)};
 }
-function move(e){const r=canvas.getBoundingClientRect();steer(e.clientX-r.left,e.clientY-r.top)}
-canvas.onpointerdown=e=>{held=true;canvas.setPointerCapture(e.pointerId);move(e)};
-canvas.onpointermove=e=>{if(held||(e.pointerType==='mouse'&&!paused&&finish===null))move(e)};
-canvas.onpointercancel=canvas.onpointerup=()=>{held=false};
+function move(e,tap=false){const r=canvas.getBoundingClientRect();steer(e.clientX-r.left,e.clientY-r.top,tap)}
+canvas.onpointerdown=e=>{held=true;canvas.setPointerCapture(e.pointerId);if(e.pointerType!=='touch')move(e,true)};
+canvas.onpointermove=e=>{if(e.pointerType!=='touch'&&(held||(e.pointerType==='mouse'&&!paused)))move(e)};
+canvas.onpointerup=e=>{if(held&&e.pointerType==='touch')move(e,true);held=false};
+canvas.onpointercancel=()=>{held=false};
 canvas.onkeydown=e=>{const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(step){e.preventDefault();steer(aim.x+24*step[0],aim.y+24*step[1])}};
-const looks=document.querySelectorAll('.looks button');looks.forEach((b,i)=>b.onclick=()=>{theme=i;p=themes[i];looks.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));city();render(0)});
-$('#motion').onclick=()=>{paused=!paused;schedule()};$('#again').onclick=()=>{reset();paused=false;schedule()};
+$('#motion').onclick=()=>{paused=!paused;schedule()};
+$('#again').onclick=()=>{try{sessionStorage.removeItem('qmg3-won')}catch{}reset();paused=false;schedule()};
 $('#save').onclick=()=>{
  const out=document.createElement('canvas');out.width=canvas.width;const bar=Math.round(Math.min(70,w*.105)*dpr);out.height=canvas.height+bar;const g=out.getContext('2d');g.drawImage(canvas,0,0);g.fillStyle=p.water;g.fillRect(0,canvas.height,out.width,bar);g.font=`600 ${Math.round(bar*.35)}px sans-serif`;g.textBaseline='middle';g.fillStyle=p.white;g.fillText('QMG  ·  凤凰追光  /  '+p.name,bar*.45,canvas.height+bar/2);g.textAlign='right';g.fillText('青岛市广播电视台',out.width-bar*.45,canvas.height+bar/2);
  $('#download').href=$('#poster').src=out.toDataURL('image/png');$('dialog').showModal();
 };
 $('#close').onclick=()=>$('dialog').close();
-makeGlyph();resize();schedule();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',schedule);
+makeGlyph();resize();
+let restored=false;
+try{restored=sessionStorage.getItem('qmg3-won')==='1'}catch{}
+if(restored){
+ score=stars.length;finish=time-settleAfter;$('#score').textContent='✦ 3 / 3';$('#guide').textContent='QMG 已点亮 · 青岛市广播电视台';
+ canvas.style.cursor='default';canvas.setAttribute('aria-label','QMG 已点亮。点击重玩可重新开始。');render(0);
+}
+schedule();window.addEventListener('resize',resize);document.addEventListener('visibilitychange',schedule);
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas);
 })();
